@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  --primary-gold: #c5a880;
+  --primary-gold-hover: #b3946a;
+  --bg-slate: #0b0f19;
+  --panel-glass: rgba(17, 24, 39, 0.7);
+  --border-glass: rgba(197, 168, 128, 0.15);
+  --border-glass-focus: rgba(197, 168, 128, 0.4);
+  --text-light: #f3f4f6;
+  --text-muted: #9ca3af;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-slate);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(197, 168, 128, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(20, 30, 55, 0.9) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-light);
+  min-height: 100vh;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--panel-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(197, 168, 128, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(197, 168, 128, 0.05);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(11, 15, 25, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-gold);
+  border-radius: 3px;
+  opacity: 0.5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-gold-hover);
+}
+
+/* Custom Range Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  outline: none;
+  transition: background 0.3s;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary-gold);
+  border: 2px solid var(--bg-slate);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(197, 168, 128, 0.5);
+  transition: transform 0.1s, background-color 0.3s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--primary-gold-hover);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary-gold);
+  border: 2px solid var(--bg-slate);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(197, 168, 128, 0.5);
+  transition: transform 0.1s, background-color 0.3s;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  background: var(--primary-gold-hover);
+}
+
+/* Elegant Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #b29367 100%);
+  color: #0b0f19;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px 0 rgba(197, 168, 128, 0.3);
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(197, 168, 128, 0.45);
+  filter: brightness(1.05);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Glass Input */
+.input-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  color: var(--text-light);
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.input-glass:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 0 2px rgba(197, 168, 128, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* File Upload Button Design */
+.file-upload-container {
+  border: 2px dashed var(--border-glass);
+  transition: all 0.3s ease;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.file-upload-container:hover {
+  border-color: var(--primary-gold);
+  background: rgba(197, 168, 128, 0.03);
+}
+
+.file-upload-container.dragover {
+  border-color: var(--primary-gold);
+  background: rgba(197, 168, 128, 0.08);
+}
+
+/* Color Picker Container */
+.color-picker-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.color-picker-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.color-picker-input::-webkit-color-swatch {
+  border-radius: 50%;
+  border: 2px solid var(--border-glass);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.color-picker-input::-moz-color-swatch {
+  border-radius: 50%;
+  border: 2px solid var(--border-glass);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Toggle Switch Styling */
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: var(--primary-gold);
+  color: #0b0f19;
+  border-color: var(--primary-gold);
+  font-weight: 600;
+}
+
+/* Typography styles for live preview canvas area */
+.preview-header {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.03em;
+}
+
+/* Fancy Glowing Text */
+.glow-text {
+  text-shadow: 0 0 12px rgba(197, 168, 128, 0.4);
+}
+
+/* Progress bar filling animation */
+.progress-bar-fill {
+  background: linear-gradient(90deg, var(--primary-gold) 0%, #ecd0a9 100%);
+  box-shadow: 0 0 10px rgba(197, 168, 128, 0.5);
+  transition: width 0.3s ease;
+}
+
+/* CSS Loader Animation */
+.loader {
+  border: 3px solid rgba(197, 168, 128, 0.2);
+  border-top: 3px solid var(--primary-gold);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Grid overlay pattern */
+.grid-bg {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
